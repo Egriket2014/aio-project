@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: producer-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/producer_db}
+    username: ${DB_USER:aio}
+    password: ${DB_PASSWORD:aio}
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

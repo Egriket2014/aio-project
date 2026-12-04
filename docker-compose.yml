@@ -1,0 +1,5 @@
+name: aio-project
+
+include:
+  - path: ./infrastructure/postgres-producer/docker-compose.yml
+  - path: ./infrastructure/postgres-consumer/docker-compose.yml

@@ -1,0 +1,19 @@
+services:
+  postgres-producer:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: aio
+      POSTGRES_PASSWORD: aio
+      POSTGRES_DB: producer_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-producer-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aio -d producer_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-producer-data:
