@@ -9,9 +9,6 @@ target/
 *.iml
 *.ipr
 
-### Local agent instructions ###
-AGENTS.md
-
 ### Eclipse ###
 .apt_generated
 .classpath

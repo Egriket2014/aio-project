@@ -10,6 +10,15 @@ spring:
     password: ${DB_PASSWORD:aio}
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+
+app:
+  message:
+    default-copies: 5
+    topic: messages-topic
 
 management:
   endpoints:
