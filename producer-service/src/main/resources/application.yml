@@ -18,11 +18,29 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: none
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 10
+      properties:
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5
+        delivery.timeout.ms: 15000
+        request.timeout.ms: 5000
+        max.block.ms: 5000
+        linger.ms: 5
 
 app:
   message:
     default-copies: 5
     topic: messages-topic
+  outbox:
+    batch-size: 2
+    publish-delay: 5000
+    send-timeout-ms: 20000
 
 management:
   endpoints:

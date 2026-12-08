@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.example.producer.dto.CreateMessageRequest;
 import org.example.producer.dto.CreateMessageResponse;
-import org.example.producer.config.MessageProperties;
+import org.example.producer.config.properties.KafkaProperties;
 import org.example.producer.entity.MessageRequest;
 import org.example.producer.repository.MessageRequestRepository;
 import org.example.producer.entity.OutboxMessage;
@@ -27,7 +27,7 @@ public class MessageService {
     private final MessageRequestRepository messageRequestRepository;
     private final OutboxRepository outboxRepository;
     private final ObjectMapper objectMapper;
-    private final MessageProperties properties;
+    private final KafkaProperties properties;
 
     @Transactional
     public CreateMessageResponse create(CreateMessageRequest request) {

@@ -1,5 +1,6 @@
 name: aio-project
 
 include:
+  - path: ./infrastructure/kafka/docker-compose.yml
   - path: ./infrastructure/postgres-producer/docker-compose.yml
   - path: ./infrastructure/postgres-consumer/docker-compose.yml
