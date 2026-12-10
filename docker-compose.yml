@@ -4,3 +4,7 @@ include:
   - path: ./infrastructure/kafka/docker-compose.yml
   - path: ./infrastructure/postgres-producer/docker-compose.yml
   - path: ./infrastructure/postgres-consumer/docker-compose.yml
+  - path: ./producer-service/docker-compose.yml
+  - path: ./consumer-service/docker-compose.yml
+  - path: ./infrastructure/prometheus/docker-compose.yml
+  - path: ./infrastructure/grafana/docker-compose.yml

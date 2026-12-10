@@ -43,6 +43,9 @@ app:
     send-timeout-ms: 20000
 
 management:
+  metrics:
+    tags:
+      application: ${spring.application.name}
   endpoints:
     web:
       exposure:

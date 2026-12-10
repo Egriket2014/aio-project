@@ -36,6 +36,9 @@ app:
     error-word: error
 
 management:
+  metrics:
+    tags:
+      application: ${spring.application.name}
   endpoints:
     web:
       exposure:

@@ -1,0 +1,25 @@
+services:
+  producer-service:
+    build:
+      context: ..
+      dockerfile: producer-service/Dockerfile
+    image: aio-project/producer-service:local
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    environment:
+      DB_URL: jdbc:postgresql://postgres-producer:5432/producer_db
+      DB_USER: aio
+      DB_PASSWORD: aio
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      postgres-producer:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s

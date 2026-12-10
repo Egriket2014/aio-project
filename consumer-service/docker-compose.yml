@@ -1,0 +1,24 @@
+services:
+  consumer-service:
+    build:
+      context: ..
+      dockerfile: consumer-service/Dockerfile
+    image: aio-project/consumer-service:local
+    ports:
+      - "8082"
+    environment:
+      DB_URL: jdbc:postgresql://postgres-consumer:5432/consumer_db
+      DB_USER: aio
+      DB_PASSWORD: aio
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      postgres-consumer:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8082/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s

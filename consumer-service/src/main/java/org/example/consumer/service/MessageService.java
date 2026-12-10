@@ -2,6 +2,8 @@ package org.example.consumer.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.annotation.PostConstruct;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.consumer.config.properties.KafkaProperties;
 import org.example.consumer.dto.MessageEvent;
@@ -20,20 +22,17 @@ import java.util.regex.Pattern;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class MessageService {
 
     private final ObjectMapper objectMapper;
     private final MessageRepository messageRepository;
     private final MessageMetrics metrics;
-    private final Pattern errorWord;
+    private final KafkaProperties properties;
+    private Pattern errorWord;
 
-    public MessageService(ObjectMapper objectMapper,
-                          MessageRepository messageRepository,
-                          MessageMetrics metrics,
-                          KafkaProperties properties) {
-        this.objectMapper = objectMapper;
-        this.messageRepository = messageRepository;
-        this.metrics = metrics;
+    @PostConstruct
+    void init() {
         this.errorWord = Pattern.compile("\\b" + Pattern.quote(properties.errorWord()) + "\\b",
                 Pattern.CASE_INSENSITIVE);
     }
